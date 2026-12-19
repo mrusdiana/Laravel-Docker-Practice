@@ -10,11 +10,24 @@ class RecipeController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $recipes = Recipe::latest()->get();
+        $category = $request->query('category');
+        $search = $request->query('search');
 
-        return view('recipes.index', compact('recipes'));
+        $recipes = Recipe::query()
+        ->when($category, function ($query, $category) {
+            return $query->where('category', $category);
+        })->when($search, function ($query, $search) {
+            return $query->where('name', 'like', "%{$search}%");
+        })
+            ->latest()
+            ->paginate(6)
+            ->withQueryString();
+
+        $categories = ['Makanan Utama', 'Jajanan', 'Minuman', 'Sambal', 'Kue'];
+
+        return view('recipes.index', compact('recipes', 'categories', 'category', 'search'));
     }
 
     /**
@@ -31,7 +44,7 @@ class RecipeController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'=> 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'origin' => 'required|string|max:255',
             'category' => 'required|string|max:100',
             'image' => 'required|url',
@@ -48,7 +61,7 @@ class RecipeController extends Controller
      */
     public function show(Recipe $recipe)
     {
-        //
+        return view('recipes.show', compact('recipe'));
     }
 
     /**
@@ -56,7 +69,7 @@ class RecipeController extends Controller
      */
     public function edit(Recipe $recipe)
     {
-        //
+        return view('recipes.edit', compact('recipe'));
     }
 
     /**
@@ -64,7 +77,17 @@ class RecipeController extends Controller
      */
     public function update(Request $request, Recipe $recipe)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'origin' => 'required|string|max:255',
+            'category' => 'required|string|max:100',
+            'image' => 'required|url',
+            'description' => 'required|string|min:10'
+        ]);
+
+        $recipe->update($validated);
+
+        return redirect()->route('recipes.index')->with('success', 'Resep Berhasil diperbarui!');
     }
 
     /**
@@ -72,6 +95,8 @@ class RecipeController extends Controller
      */
     public function destroy(Recipe $recipe)
     {
-        //
+        $recipe->delete();
+
+        return redirect()->route('recipes.index')->with('success', 'Resep berhasil di hapus');
     }
 }

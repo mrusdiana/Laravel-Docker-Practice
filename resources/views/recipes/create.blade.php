@@ -5,7 +5,7 @@
                 <h1 class="text-2xl font-bold">Tambah Resep Baru</h1>
                 <p class="text-slate-500 text-sm">Lengkapi detail masakan khas yang ingin ditambahkan.</p>
             </div>
-            <a href="" class="text-sm text-slate-600 hover:text-orange-600">
+            <a href="{{ route('recipes.index')}}" class="text-sm text-slate-600 hover:text-orange-600">
                 &larr; Kembali
             </a>
         </div>
