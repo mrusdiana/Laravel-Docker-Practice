@@ -6,7 +6,7 @@
 
         <div class="flex items-center gap-4 text-sm font-medium text-slate-600">
             <a href="{{ route('recipes.index') }}" class="hover:text-orange-600">Home</a>
-            <a href="#" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700">
+            <a href="{{route('recipes.create')}}" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700">
                 + Add Recipe
             </a>
         </div>

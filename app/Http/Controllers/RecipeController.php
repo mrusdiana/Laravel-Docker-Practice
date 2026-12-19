@@ -22,7 +22,7 @@ class RecipeController extends Controller
      */
     public function create()
     {
-        //
+        return view('recipes.create');
     }
 
     /**
@@ -30,7 +30,17 @@ class RecipeController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name'=> 'required|string|max:255',
+            'origin' => 'required|string|max:255',
+            'category' => 'required|string|max:100',
+            'image' => 'required|url',
+            'description' => 'required|string|min:10'
+        ]);
+
+        Recipe::create($validated);
+
+        return redirect()->route('recipes.index')->with('success', 'Resep baru berhasil dibuat');
     }
 
     /**
