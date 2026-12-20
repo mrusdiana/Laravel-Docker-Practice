@@ -12,5 +12,6 @@ class Recipe extends Model
         'origin',
         'image',
         'category',
+        'user_id'
     ];
 }

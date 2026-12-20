@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Recipe;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class RecipeController extends Controller
 {
@@ -51,6 +53,8 @@ class RecipeController extends Controller
             'description' => 'required|string|min:10'
         ]);
 
+        $validated['user_id'] = $request->user()->id;
+
         Recipe::create($validated);
 
         return redirect()->route('recipes.index')->with('success', 'Resep baru berhasil dibuat');
@@ -69,6 +73,9 @@ class RecipeController extends Controller
      */
     public function edit(Recipe $recipe)
     {
+
+        Gate::authorize('update', $recipe);
+
         return view('recipes.edit', compact('recipe'));
     }
 
@@ -77,6 +84,9 @@ class RecipeController extends Controller
      */
     public function update(Request $request, Recipe $recipe)
     {
+
+        Gate::authorize('update', $recipe);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'origin' => 'required|string|max:255',
@@ -95,6 +105,8 @@ class RecipeController extends Controller
      */
     public function destroy(Recipe $recipe)
     {
+        Gate::authorize('delete', $recipe);
+
         $recipe->delete();
 
         return redirect()->route('recipes.index')->with('success', 'Resep berhasil di hapus');

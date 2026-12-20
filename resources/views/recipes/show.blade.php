@@ -27,20 +27,24 @@
                     {{ $recipe->description }}
                 </p>
                 <div class="mt-8 pt-6 border-t border-slate-200 flex justify-end gap-3">
-                    <a href="{{ route('recipes.edit', $recipe) }}"
-                        class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
-                        Edit Resep
-                    </a>
+                    @can('update', $recipe)
+                        <a href="{{ route('recipes.edit', $recipe) }}"
+                            class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+                            Edit Resep
+                        </a>
+                    @endcan
 
-                    <form action="{{ route('recipes.destroy', $recipe) }}" method="POST"
-                        onsubmit="return confirm('Yakin ingin menghapus resep {{ $recipe->name }}?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit"
-                            class="px-4 py-2 text-sm font-medium rounded-lg bg-red-600 text-white hover:bg-red-700 transition">
-                            Hapus Resep
-                        </button>
-                    </form>
+                    @can('delete', $recipe)
+                        <form action="{{ route('recipes.destroy', $recipe) }}" method="POST"
+                            onsubmit="return confirm('Yakin ingin menghapus resep {{ $recipe->name }}?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                class="px-4 py-2 text-sm font-medium rounded-lg bg-red-600 text-white hover:bg-red-700 transition">
+                                Hapus Resep
+                            </button>
+                        </form>
+                    @endcan
                 </div>
             </div>
         </div>
